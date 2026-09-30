@@ -1,3 +1,7 @@
+This page lists the cost functions built into `rupturesRcpp`, their options, and how to supply your own cost as an R function. A cost function measures how badly a single model fits a segment; every segmentation class and `costFactory` takes one as a `costFunc` object.
+
+## Built-in cost functions
+
 Create a `costFunc` object by specifying the desired (supported) cost function and optional parameters:
 
 ```r
@@ -147,7 +151,7 @@ binSegObj$plot()
 <img width="2516" height="1403" alt="image" src="https://github.com/user-attachments/assets/c85c24fa-2742-4cb8-9563-4f47337ba9dd" />
 
 
-**Implicit external data example**. The actual use case is a custom cost function that closes over data the package was never explicitly given. For example, below, `externalSeries` is captured purely through lexical scope—it is never passed to `$fit()`—and `evalFun` uses `a` and `b` to align it with each candidate segment:
+**Implicit external data example**. The actual use case is a custom cost function that closes over data the package was never explicitly given. For example, below, `externalSeries` is captured purely through lexical scope (it is never passed to `$fit()`), and `evalFun` uses `a` and `b` to align it with each candidate segment:
 
 ```r
 set.seed(1)

@@ -1,3 +1,5 @@
+This page shows how to get the cost and parameter estimates of each segment, either from a fitted segmentation (`$segments()`) or for any segment you choose, without running a detection algorithm (`costFactory`).
+
 ## Per-segment costs and parameters via `$segments()`
 
 After `$predict()`, `$segments()` returns a list with one element per segment (available on `binSeg`, `Window`, `PELT` and `Dynp`; the example below uses `PELT`). Each element is a list with `Start`, `End`, `Cost` and `Params`, where the segment is `(Start, End]` with the same 0-based convention as `$eval(a, b)`. `Cost` equals `$eval(Start, End)`, and `Params` is the same named list `costFactory`'s `$get_params()` returns (see below).

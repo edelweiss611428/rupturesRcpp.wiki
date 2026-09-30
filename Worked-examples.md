@@ -1,3 +1,5 @@
+This page walks through two simulated examples with `binSeg`: a change in mean and variance (`"SIGMA"` cost), and a change in autoregressive dynamics (`"VAR"` cost). The second example also shows how to change an existing object through its active bindings.
+
 ## 2-regime SIGMA example via binary segmentation
 
 To demonstrate the package usage, we first consider a simple 2d time series with two piecewise Gaussian regimes and varying variance.

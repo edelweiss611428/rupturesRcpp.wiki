@@ -1,3 +1,5 @@
+This page shows how to choose the number of change-points without tuning `pen` directly: by reading the cost trajectory (the elbow method), or by asking `Dynp` for the exact optimum for each count.
+
 ## Elbow-method model selection: `$getHistory()`, `$plotElbow()`, and `$predict(nBkps = ...)`
 
 `binSeg` and `Window` both build up their segmentation by adding one change-point

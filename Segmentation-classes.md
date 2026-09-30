@@ -1,3 +1,7 @@
+This page describes the four segmentation classes, the methods they share, and how refitting works. Each class takes a `costFunc` object and a time series and returns change-points; they differ in the search they use, from greedy (`binSeg`, `Window`) to exact (`PELT` for a penalty, `Dynp` for a number of change-points).
+
+## Classes
+
 After initialising a `costFunc` object (see [Cost functions](Cost-functions)), create a segmentation object such as `binSeg`, `Window`, `PELT`, or `Dynp`.
 
 | **R6 Class**     | **Method**                | **Description**                                                                | **Parameters/active bindings**                                |
@@ -15,6 +19,8 @@ A `PELT` object, for example, can be initialised as follows:
 detectionObj = PELT$new(minSize = 1L, jump = 1L, costFunc = costFunc$new("L2"))
 ```
 
+## Methods
+
 All segmentation objects (`binSeg`, `Window`, `PELT`, `Dynp`) implement the following methods:
 
 - `$describe(printConfig)`: Views the (current) configurations of the object.
@@ -31,7 +37,9 @@ All segmentation objects (`binSeg`, `Window`, `PELT`, `Dynp`) implement the foll
 
 `Dynp` additionally implements `$costPath()`, the raw numeric vector of exact minimal costs that `$getHistory()` wraps into a `data.frame`.
 
-Active bindings (such as `minSize` or `tsMat`) can be modified at any time—either before or after the object is created via the `$` operator. 
+## Active bindings and refitting
+
+Active bindings (such as `minSize` or `tsMat`) can be modified at any time, before or after the object is created, via the `$` operator. 
 For consistency, if the object has already been fitted, modifying any active bindings will automatically trigger the re-fitting process.
 
 ```r
